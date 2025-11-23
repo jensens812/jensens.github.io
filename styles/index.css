@@ -1,0 +1,180 @@
+/* ===== GLOBAL ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0e0e17;
+    color: #fff;
+    scroll-behavior: smooth;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    width: 100%;
+    padding: 20px 40px;
+    background: rgba(20, 20, 35, 0.85);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(120, 80, 200, 0.4);
+}
+
+.nav-left {
+    display: flex;
+    gap: 40px;
+}
+
+.nav-left a {
+    text-decoration: none;
+    color: #bda8ff;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-left a:hover {
+    color: #7a5cff;
+    text-shadow: 0 0 10px #7a5cff;
+}
+
+/* ===== GLOW LINE ===== */
+.nav-glow {
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #6a3dff, #b55bff);
+    box-shadow: 0 0 15px #8e52ff;
+}
+
+/* ===== SECTIONS ===== */
+.section {
+    padding: 100px 50px;
+    min-height: 90vh;
+    text-align: center;
+}
+
+.extra-gap {
+  margin-bottom: 150px;
+}
+
+/* ===== HOME ===== */
+.typing-text {
+    font-size: 3rem;
+    font-weight: 600;
+    color: #c9b8ff;
+    text-shadow: 0 0 15px #6e40ff;
+    margin-top: 80px;
+    display: inline-block;
+    border-right: 3px solid #c9b8ff;
+    animation: blinkCursor 0.7s infinite;
+}
+
+@keyframes blinkCursor {
+    0% { border-color: #c9b8ff; }
+    50% { border-color: transparent; }
+    100% { border-color: #c9b8ff; }
+}
+
+/* ===== ABOUT ===== */
+.about-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    margin-top: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(150, 100, 255, 0.3);
+    backdrop-filter: blur(5px);
+    width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.about-card h3 {
+    padding: 5px 0;
+    font-size: 1.3rem;
+}
+
+/* ===== HOBBIES ===== */
+.hobby-container {
+    margin-top: 40px;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.hobby-card {
+    width: 260px;
+    height: 200px;
+    position: relative;
+    perspective: 1200px;
+    cursor: pointer;
+}
+
+.hobby-front, .hobby-back {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    border-radius: 15px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    transition: transform 0.8s ease;
+    background: #1a1a2e;
+    border: 1px solid rgba(120, 80, 255, 0.4);
+}
+
+.hobby-front img {
+    width: 100%;
+    height: 70%;
+    object-fit: cover;
+    opacity: 0.9;
+}
+
+.hobby-front h3 {
+    text-align: center;
+    padding: 10px 0;
+    font-size: 1.3rem;
+    color: #d5c7ff;
+}
+
+.hobby-back {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transform: rotateY(180deg);
+    font-size: 1rem;
+}
+
+.hobby-card:hover .hobby-front {
+    transform: rotateY(180deg);
+}
+
+.hobby-card:hover .hobby-back {
+    transform: rotateY(360deg);
+}
+
+/* ===== CONTACT ===== */
+.contact-section h3 {
+    margin: 10px 0;
+    font-size: 1.4rem;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: radial-gradient(circle at 30% 20%, rgba(120, 80, 255, 0.15), transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(40, 48, 203, 0.414), transparent 50%);
+    z-index: -1;
+}
